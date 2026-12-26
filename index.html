@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mi Portal de Documentos · HTML + Google Drive</title>
-    <!-- Carga de fuente Inter desde Google Fonts -->
+    <title>Guía básica Restauración y Retail</title>
+    <!-- Tipografía Inter para una lectura limpia y ejecutiva -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -16,124 +16,105 @@
                 extend: {
                     fontFamily: {
                         sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
-                    },
-                    colors: {
-                        navy: '#1E3A8A',
-                        brand: '#2563EB',
-                        canvas: '#F8FAFC',
                     }
                 }
             }
         }
     </script>
 </head>
-<body class="bg-[#F8FAFC] text-slate-800 font-sans antialiased min-h-screen flex flex-col selection:bg-blue-100 selection:text-blue-900">
+<body class="bg-[#f4f6f9] text-slate-800 font-sans antialiased min-h-screen flex flex-col selection:bg-indigo-100 selection:text-indigo-900">
 
-    <!-- =========================================================
-         CABECERA FIJA
-         ========================================================= -->
-    <header class="sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-slate-200/80 shadow-sm">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-4">
-            <!-- Identidad del portal (clic para volver al inicio) -->
-            <button onclick="irAInicio()" class="flex items-center gap-3 text-left group focus:outline-none">
-                <div class="w-10 h-10 rounded-xl bg-[#1E3A8A] text-white flex items-center justify-center shadow-sm group-hover:bg-[#2563EB] transition-colors shrink-0">
-                    <!-- Icono SVG de carpeta/archivo -->
+    <!-- =================================================================
+         CABECERA LIMPIA Y EJECUTIVA
+         ================================================================= -->
+    <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-xs">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-18 sm:h-20 py-3 flex items-center justify-between">
+            <button type="button" onclick="irAInicio()" class="flex items-center gap-3.5 text-left group focus:outline-none cursor-pointer">
+                <div class="w-11 h-11 rounded-2xl bg-slate-900 text-white flex items-center justify-center shadow-sm group-hover:bg-indigo-700 transition-colors shrink-0">
+                    <!-- Icono corporativo de guía/catálogo -->
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2V7z"/>
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
                     </svg>
                 </div>
                 <div>
-                    <h1 class="text-base sm:text-lg font-bold text-slate-900 leading-tight group-hover:text-[#1E3A8A] transition-colors">
-                        Mi Portal de Documentos
+                    <h1 class="text-lg sm:text-xl font-bold text-slate-900 leading-tight group-hover:text-indigo-700 transition-colors">
+                        Guía básica Restauración y Retail
                     </h1>
-                    <p class="text-xs text-slate-500 hidden sm:block">
-                        Borrador interactivo · HTML + Google Drive
+                    <p class="text-xs sm:text-sm text-slate-500 font-normal">
+                        Catálogos Right Offer y Promociones vigentes
                     </p>
                 </div>
-            </button>
-
-            <!-- Botón discreto para probar un enlace real de Google Drive -->
-            <button onclick="abrirModalPrueba()"
-                    class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium text-[#1E3A8A] bg-blue-50 hover:bg-blue-100 border border-blue-200/70 transition-all cursor-pointer shrink-0">
-                <svg class="w-4 h-4 text-[#2563EB]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/>
-                </svg>
-                <span>Probar enlace de Drive</span>
             </button>
         </div>
     </header>
 
-    <!-- =========================================================
+    <!-- =================================================================
          CONTENIDO PRINCIPAL (NAVEGACIÓN Y TARJETAS)
-         ========================================================= -->
+         ================================================================= -->
     <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10">
 
         <!-- Barra de navegación: Botón Volver + Migas de pan (Breadcrumbs) -->
-        <nav id="barra-navegacion" aria-label="Ruta de navegación" class="mb-6 sm:mb-8 flex flex-wrap items-center justify-between gap-3">
+        <nav aria-label="Ruta de navegación" class="mb-6 sm:mb-8 flex flex-wrap items-center justify-between gap-3">
             <div class="flex items-center flex-wrap gap-2">
-                <!-- Botón Volver (solo visible fuera del inicio) -->
-                <button id="btn-volver" onclick="volverNivelAnterior()"
-                        class="hidden items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-slate-700 hover:text-[#1E3A8A] hover:border-blue-300 hover:bg-blue-50/50 text-sm font-medium shadow-xs transition-all mr-1">
+                <button id="btn-volver" type="button" onclick="volverNivelAnterior()"
+                        class="hidden items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white border border-slate-200/90 text-slate-700 hover:text-indigo-700 hover:border-indigo-300 hover:bg-indigo-50/40 text-sm font-medium shadow-xs transition-all mr-1 cursor-pointer">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/>
                     </svg>
                     <span>Volver</span>
                 </button>
 
-                <!-- Contenedor dinámico de migas de pan -->
+                <!-- Migas de pan generadas dinámicamente -->
                 <ol id="breadcrumbs" class="flex items-center flex-wrap gap-1.5 text-sm text-slate-500"></ol>
             </div>
 
-            <!-- Contador sutil de elementos en la vista actual -->
             <span id="contador-vista" class="text-xs font-medium text-slate-400"></span>
         </nav>
 
-        <!-- Encabezado de la sección actual -->
-        <div id="encabezado-seccion" class="mb-6 sm:mb-8">
-            <h2 id="titulo-seccion" class="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight"></h2>
-            <p id="descripcion-seccion" class="mt-1.5 text-sm sm:text-base text-slate-500 max-w-2xl"></p>
+        <!-- Encabezado de la vista actual -->
+        <div class="mb-6 sm:mb-8">
+            <div class="flex flex-wrap items-center gap-2.5">
+                <h2 id="titulo-seccion" class="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight"></h2>
+                <span id="subtitulo-badge" class="hidden px-3 py-1 rounded-full text-xs font-semibold bg-slate-200/70 text-slate-700"></span>
+            </div>
+            <p id="descripcion-seccion" class="mt-2 text-sm sm:text-base text-slate-500 max-w-2xl leading-relaxed"></p>
         </div>
 
-        <!-- Cuadrícula dinámica de categorías, subcarpetas y documentos PDF -->
-        <section id="contenedor-elementos" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 gap-4 sm:gap-6">
-            <!-- Se rellena dinámicamente mediante JavaScript -->
+        <!-- Cuadrícula dinámica de carpetas o documentos PDF -->
+        <section id="contenedor-elementos" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
+            <!-- Se rellena automáticamente con JavaScript -->
         </section>
 
     </main>
 
-    <!-- Pie de página minimalista -->
+    <!-- Pie de página discreto -->
     <footer class="border-t border-slate-200/70 bg-white mt-auto">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-400">
-            <span>Portal de Documentos · Estructura modular en un solo archivo HTML</span>
-            <span>Conectado a Google Drive (/preview)</span>
+            <span>Guía básica Restauración y Retail</span>
+            <span>Catálogos Right Offer y Promociones vigentes</span>
         </div>
     </footer>
 
-    <!-- =========================================================
-         VISOR DE PDF INTEGRADO A PANTALLA COMPLETA
-         ========================================================= -->
+    <!-- =================================================================
+         VISOR DE PDF INTEGRADO A PANTALLA ANCHA
+         ================================================================= -->
     <div id="visor-pdf" class="fixed inset-0 z-50 hidden flex-col bg-slate-900/95 backdrop-blur-sm">
         <!-- Barra superior del visor -->
-        <div class="h-16 bg-white border-b border-slate-200 px-4 sm:px-6 flex items-center justify-between gap-3 shrink-0 shadow-sm">
+        <div class="h-16 bg-white border-b border-slate-200 px-4 sm:px-6 flex items-center justify-between gap-3 shrink-0 shadow-xs">
             <div class="flex items-center gap-3 min-w-0">
-                <button onclick="cerrarVisor()"
-                        class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-medium transition-colors shrink-0">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/>
-                    </svg>
-                    <span>Volver</span>
+                <button type="button" onclick="cerrarVisor()"
+                        class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-medium transition-colors shrink-0 cursor-pointer">
+                    <span>← Volver</span>
                 </button>
-                <div class="flex items-center gap-2 min-w-0">
-                    <span class="w-2.5 h-2.5 rounded-full bg-red-500 shrink-0"></span>
-                    <h3 id="visor-titulo" class="text-sm sm:text-base font-semibold text-slate-900 truncate">
-                        Documento PDF
-                    </h3>
+                <div class="min-w-0">
+                    <p id="visor-seccion" class="text-[11px] font-medium text-slate-400 uppercase tracking-wider truncate"></p>
+                    <h3 id="visor-titulo" class="text-sm sm:text-base font-bold text-slate-900 truncate"></h3>
                 </div>
             </div>
 
             <a id="visor-enlace-externo" href="#" target="_blank" rel="noopener noreferrer"
-               class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#1E3A8A] hover:bg-[#2563EB] text-white text-xs sm:text-sm font-medium transition-colors shrink-0">
-                <span class="hidden sm:inline">Abrir en nueva pestaña</span>
+               class="hidden items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-indigo-700 text-white text-xs sm:text-sm font-medium transition-colors shrink-0">
+                <span class="hidden sm:inline">Abrir en pestaña nueva</span>
                 <span class="sm:hidden">Abrir</span>
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
@@ -141,231 +122,308 @@
             </a>
         </div>
 
-        <!-- Cuerpo del visor: muestra el iframe real de Drive O la vista previa DEMO -->
-        <div id="visor-contenido" class="flex-1 w-full h-full overflow-auto relative bg-slate-100 flex items-center justify-center">
+        <!-- Área de contenido: iframe de Google Drive o estado "Pendiente" -->
+        <div id="visor-contenido" class="flex-1 w-full h-full overflow-auto relative bg-[#f4f6f9] flex items-center justify-center">
             <!-- Se inyecta dinámicamente -->
         </div>
     </div>
 
-    <!-- =========================================================
-         MODAL: PROBAR ENLACE REAL DE GOOGLE DRIVE
-         ========================================================= -->
-    <div id="modal-prueba" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/50 backdrop-blur-xs">
-        <div class="bg-white rounded-2xl shadow-xl border border-slate-200 max-w-lg w-full p-6 relative">
-            <div class="flex items-start justify-between gap-4 mb-4">
-                <div>
-                    <h3 class="text-lg font-bold text-slate-900">Probar enlace de Google Drive</h3>
-                    <p class="text-sm text-slate-500 mt-1">
-                        Pega cualquier enlace compartido de un PDF en tu Drive (o solo su ID) para ver cómo se incrusta en el visor.
-                    </p>
-                </div>
-                <button onclick="cerrarModalPrueba()" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100 transition-colors">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
-                    </svg>
-                </button>
-            </div>
-
-            <div class="space-y-4">
-                <div>
-                    <label for="input-url-drive" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5">
-                        Enlace o ID del archivo en Google Drive
-                    </label>
-                    <input id="input-url-drive" type="text"
-                           placeholder="https://drive.google.com/file/d/1AbCdEfGhIj.../view?usp=sharing"
-                           class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#2563EB] focus:border-[#2563EB] transition-all">
-                    <p id="error-modal-prueba" class="hidden mt-2 text-xs text-red-600 font-medium"></p>
-                </div>
-
-                <div class="bg-blue-50/70 border border-blue-100 rounded-xl p-3 text-xs text-slate-600 leading-relaxed">
-                    <strong class="text-[#1E3A8A]">Recuerda:</strong> El archivo en Google Drive debe tener el permiso <em>"Cualquier persona con el enlace (Lector)"</em> para que pueda visualizarse aquí.
-                </div>
-
-                <div class="flex items-center justify-end gap-2 pt-2">
-                    <button onclick="cerrarModalPrueba()"
-                            class="px-4 py-2 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-100 transition-colors">
-                        Cancelar
-                    </button>
-                    <button onclick="probarEnlaceDrive()"
-                            class="px-4 py-2 rounded-xl text-sm font-medium text-white bg-[#1E3A8A] hover:bg-[#2563EB] shadow-sm transition-colors">
-                        Abrir en visor
-                    </button>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- =========================================================
-         LÓGICA JAVASCRIPT Y ESTRUCTURA DE DATOS
-         ========================================================= -->
+    <!-- =================================================================
+         LÓGICA Y CONFIGURACIÓN DE CARPETAS Y ENLACES
+         ================================================================= -->
     <script>
         /**
          * =====================================================================
-         * 1. ESTRUCTURA DEL PORTAL (PLANTILLA FÁCIL DE EDITAR)
+         * ZONA EDITABLE: ESTRUCTURA_PORTAL
          * =====================================================================
-         * Aquí defines todas tus categorías, subcarpetas y documentos PDF.
+         * ¿CÓMO AÑADIR TUS PDFs DE GOOGLE DRIVE?
+         * 1. En Google Drive, haz clic derecho en el PDF > Compartir >
+         *    "Cualquier persona con el enlace" (Lector) > Copiar enlace.
+         * 2. Busca abajo la sección correspondiente y pega el enlace entre
+         *    las comillas de url: ""
          *
-         * Tipos de elementos permitidos:
-         *  - tipo: 'carpeta' -> Contiene un array "hijos" con más carpetas o PDFs.
-         *  - tipo: 'pdf'     -> Contiene "driveId" (puede ser el ID suelto o la URL completa de Drive).
+         * Ejemplo:
+         *    url: "https://drive.google.com/file/d/1AbCdEfGhIjKlMnOpQrStUv/view?usp=sharing"
          *
-         * NOTA: Los IDs que empiezan por "DEMO_" muestran una vista previa simulada.
-         * Cuando sustituyas "DEMO_..." por un enlace o ID real de Google Drive,
-         * se cargará automáticamente tu PDF real.
+         * NOTA: Mientras url: "" esté vacío, el documento aparecerá como "Pendiente".
+         *       En cuanto pegues un enlace válido, pasará a "Disponible · Abrir PDF".
          */
         const ESTRUCTURA_PORTAL = {
-            titulo: "Bienvenido al Portal de Documentos",
-            descripcion: "Selecciona una categoría para explorar las subcarpetas y consultar los documentos PDF disponibles.",
+            titulo: "Selecciona un segmento",
+            descripcion: "Accede a las recomendaciones Right Offer y promociones vigentes organizadas por canal de Restauración y Retail.",
             hijos: [
+                // -------------------------------------------------------------
+                // 1. RESTAURANTE (contiene 3 subcarpetas)
+                // -------------------------------------------------------------
                 {
-                    id: "catalogos",
+                    id: "restaurante",
                     tipo: "carpeta",
-                    icono: "book",
-                    titulo: "Catálogos",
-                    descripcion: "Colecciones actualizadas, novedades de temporada y ediciones especiales.",
+                    icono: "restaurante",
+                    tema: "terracota",
+                    titulo: "Restaurante",
+                    descripcion: "Propuestas de postres para carta, menú diario y servicio de buffet.",
                     hijos: [
                         {
-                            id: "cat-linea-principal",
+                            id: "restaurante-valor",
                             tipo: "carpeta",
-                            titulo: "Línea Principal",
-                            descripcion: "Catálogos generales de productos de la temporada vigente.",
+                            icono: "valor",
+                            tema: "terracota",
+                            titulo: "Restaurante Valor",
+                            subtitulo: "Carta de postres",
+                            descripcion: "Carta de postres de alto valor añadido para potenciar el ticket medio.",
                             hijos: [
                                 {
-                                    id: "pdf-cat-general",
+                                    id: "rest-valor-right-offer",
                                     tipo: "pdf",
-                                    titulo: "POSTRE VALOR",
-                                    descripcion: "Resumen completo de referencias y fotografías de la gama estándar.",
-                                    driveId: "https://drive.google.com/file/d/1JTFHG2kzEHPPzMlX4h9MtEntT34pOLAe/view?usp=sharing"
+                                    tipoDoc: "right-offer",
+                                    titulo: "Right Offer",
+                                    descripcion: "Selección recomendada de postres para carta de Restaurante Valor.",
+                                    url: "" // <-- PEGA AQUÍ EL ENLACE DE GOOGLE DRIVE
                                 },
                                 {
-                                    id: "pdf-cat-novedades",
+                                    id: "rest-valor-promociones",
                                     tipo: "pdf",
-                                    titulo: "Novedades Primer Semestre.pdf",
-                                    descripcion: "Lanzamientos destacados y nuevos acabados disponibles.",
-                                    driveId: "DEMO_NOVEDADES"
+                                    tipoDoc: "promociones",
+                                    titulo: "Promociones",
+                                    descripcion: "Ofertas y promociones vigentes para Restaurante Valor.",
+                                    url: "" // <-- PEGA AQUÍ EL ENLACE DE GOOGLE DRIVE
                                 }
                             ]
                         },
                         {
-                            id: "cat-ediciones-especiales",
+                            id: "restaurante-menu",
                             tipo: "carpeta",
-                            titulo: "Ediciones Especiales",
-                            descripcion: "Series limitadas y colecciones exclusivas bajo pedido.",
+                            icono: "menu",
+                            tema: "terracota",
+                            titulo: "Restaurante Menú",
+                            subtitulo: "Postres económicos",
+                            descripcion: "Postres económicos, prácticos y rentables pensados para el menú diario.",
                             hijos: [
                                 {
-                                    id: "pdf-edicion-premium",
+                                    id: "rest-menu-right-offer",
                                     tipo: "pdf",
-                                    titulo: "Colección Premium Limitada.pdf",
-                                    descripcion: "Presentación visual de la serie exclusiva numerada.",
-                                    driveId: "DEMO_PREMIUM"
+                                    tipoDoc: "right-offer",
+                                    titulo: "Right Offer",
+                                    descripcion: "Surtido recomendado de postres económicos para Restaurante Menú.",
+                                    url: "" // <-- PEGA AQUÍ EL ENLACE DE GOOGLE DRIVE
                                 },
                                 {
-                                    id: "pdf-edicion-eco",
+                                    id: "rest-menu-promociones",
                                     tipo: "pdf",
-                                    titulo: "Línea Sostenible Eco.pdf",
-                                    descripcion: "Productos fabricados con materiales reciclados certificados.",
-                                    driveId: "DEMO_ECO"
+                                    tipoDoc: "promociones",
+                                    titulo: "Promociones",
+                                    descripcion: "Ofertas y promociones vigentes para Restaurante Menú.",
+                                    url: "" // <-- PEGA AQUÍ EL ENLACE DE GOOGLE DRIVE
+                                }
+                            ]
+                        },
+                        {
+                            id: "restaurante-buffet",
+                            tipo: "carpeta",
+                            icono: "buffet",
+                            tema: "terracota",
+                            titulo: "Buffet",
+                            descripcion: "Soluciones variadas y de alta rotación adaptadas al servicio de buffet.",
+                            hijos: [
+                                {
+                                    id: "buffet-right-offer",
+                                    tipo: "pdf",
+                                    tipoDoc: "right-offer",
+                                    titulo: "Right Offer",
+                                    descripcion: "Catálogo recomendado de helados y postres para Buffet.",
+                                    url: "" // <-- PEGA AQUÍ EL ENLACE DE GOOGLE DRIVE
+                                },
+                                {
+                                    id: "buffet-promociones",
+                                    tipo: "pdf",
+                                    tipoDoc: "promociones",
+                                    titulo: "Promociones",
+                                    descripcion: "Ofertas y promociones vigentes para el segmento Buffet.",
+                                    url: "" // <-- PEGA AQUÍ EL ENLACE DE GOOGLE DRIVE
                                 }
                             ]
                         }
                     ]
                 },
+
+                // -------------------------------------------------------------
+                // 2. HELADERÍAS (contiene 3 subcarpetas)
+                // -------------------------------------------------------------
                 {
-                    id: "tarifas",
+                    id: "heladerias",
                     tipo: "carpeta",
-                    icono: "tag",
-                    titulo: "Tarifas y Promociones",
-                    descripcion: "Listados de precios vigentes, descuentos por volumen y campañas activas.",
+                    icono: "heladerias",
+                    tema: "cian",
+                    titulo: "Heladerías",
+                    descripcion: "Surtidos especializados para corners y heladerías de vitrina.",
                     hijos: [
                         {
-                            id: "pdf-tarifa-general",
-                            tipo: "pdf",
-                            titulo: "Tarifa General de Precios 2026.pdf",
-                            descripcion: "PVP recomendado y condiciones comerciales estándar.",
-                            driveId: "DEMO_TARIFA_GENERAL"
-                        },
-                        {
-                            id: "pdf-promo-trimestre",
-                            tipo: "pdf",
-                            titulo: "Promociones Vigentes del Trimestre.pdf",
-                            descripcion: "Ofertas especiales válidas hasta fin de existencias.",
-                            driveId: "DEMO_PROMOCIONES"
-                        },
-                        {
-                            id: "pdf-condiciones",
-                            tipo: "pdf",
-                            titulo: "Condiciones de Envío y Descuentos.pdf",
-                            descripcion: "Escalado de rappels, portes y plazos de entrega.",
-                            driveId: "DEMO_CONDICIONES"
-                        }
-                    ]
-                },
-                {
-                    id: "fichas-tecnicas",
-                    tipo: "carpeta",
-                    icono: "clipboard",
-                    titulo: "Fichas Técnicas",
-                    descripcion: "Especificaciones, medidas, certificaciones y manuales por gama.",
-                    hijos: [
-                        {
-                            id: "ft-gama-a",
+                            id: "corner-mq",
                             tipo: "carpeta",
-                            titulo: "Gama A",
-                            descripcion: "Documentación técnica de la serie profesional Gama A.",
+                            icono: "corner",
+                            tema: "cian",
+                            titulo: "Corner MQ",
+                            descripcion: "Espacios compactos de alta rentabilidad con los imprescindibles MQ.",
                             hijos: [
                                 {
-                                    id: "pdf-gama-a-specs",
+                                    id: "corner-mq-right-offer",
                                     tipo: "pdf",
-                                    titulo: "Especificaciones Gama A-100.pdf",
-                                    descripcion: "Planos acotados, materiales y resistencias.",
-                                    driveId: "DEMO_GAMA_A100"
+                                    tipoDoc: "right-offer",
+                                    titulo: "Right Offer",
+                                    descripcion: "Surtido recomendado para puntos de venta Corner MQ.",
+                                    url: "" // <-- PEGA AQUÍ EL ENLACE DE GOOGLE DRIVE
                                 },
                                 {
-                                    id: "pdf-gama-a-manual",
+                                    id: "corner-mq-promociones",
                                     tipo: "pdf",
-                                    titulo: "Manual de Instalación Gama A.pdf",
-                                    descripcion: "Guía paso a paso de montaje y mantenimiento.",
-                                    driveId: "DEMO_GAMA_A_MANUAL"
+                                    tipoDoc: "promociones",
+                                    titulo: "Promociones",
+                                    descripcion: "Ofertas y promociones vigentes para Corner MQ.",
+                                    url: "" // <-- PEGA AQUÍ EL ENLACE DE GOOGLE DRIVE
                                 }
                             ]
                         },
                         {
-                            id: "ft-gama-b",
+                            id: "heladeria-mq",
                             tipo: "carpeta",
-                            titulo: "Gama B",
-                            descripcion: "Documentación técnica de la serie compacta Gama B.",
+                            icono: "heladeria-mq",
+                            tema: "cian",
+                            titulo: "Heladería MQ",
+                            descripcion: "Gama completa de vitrina y heladería profesional MQ.",
                             hijos: [
                                 {
-                                    id: "pdf-gama-b-specs",
+                                    id: "heladeria-mq-right-offer",
                                     tipo: "pdf",
-                                    titulo: "Ficha Técnica Gama B-200.pdf",
-                                    descripcion: "Características técnicas y certificaciones europeas.",
-                                    driveId: "DEMO_GAMA_B200"
+                                    tipoDoc: "right-offer",
+                                    titulo: "Right Offer",
+                                    descripcion: "Surtido recomendado para Heladería MQ.",
+                                    url: "" // <-- PEGA AQUÍ EL ENLACE DE GOOGLE DRIVE
+                                },
+                                {
+                                    id: "heladeria-mq-promociones",
+                                    tipo: "pdf",
+                                    tipoDoc: "promociones",
+                                    titulo: "Promociones",
+                                    descripcion: "Ofertas y promociones vigentes para Heladería MQ.",
+                                    url: "" // <-- PEGA AQUÍ EL ENLACE DE GOOGLE DRIVE
+                                }
+                            ]
+                        },
+                        {
+                            id: "heladeria-farggi",
+                            tipo: "carpeta",
+                            icono: "farggi",
+                            tema: "cian",
+                            titulo: "Heladería Farggi",
+                            descripcion: "Propuesta heladera premium con el surtido exclusivo Farggi.",
+                            hijos: [
+                                {
+                                    id: "heladeria-farggi-right-offer",
+                                    tipo: "pdf",
+                                    tipoDoc: "right-offer",
+                                    titulo: "Right Offer",
+                                    descripcion: "Surtido recomendado para Heladería Farggi.",
+                                    url: "" // <-- PEGA AQUÍ EL ENLACE DE GOOGLE DRIVE
+                                },
+                                {
+                                    id: "heladeria-farggi-promociones",
+                                    tipo: "pdf",
+                                    tipoDoc: "promociones",
+                                    titulo: "Promociones",
+                                    descripcion: "Ofertas y promociones vigentes para Heladería Farggi.",
+                                    url: "" // <-- PEGA AQUÍ EL ENLACE DE GOOGLE DRIVE
                                 }
                             ]
                         }
                     ]
                 },
+
+                // -------------------------------------------------------------
+                // 3. PISCINAS Y CHIRINGUITOS (2 PDFs directos)
+                // -------------------------------------------------------------
                 {
-                    id: "material-comercial",
+                    id: "piscinas-chiringuitos",
                     tipo: "carpeta",
-                    icono: "briefcase",
-                    titulo: "Material Comercial",
-                    descripcion: "Presentaciones corporativas, dossiers y guías de apoyo para ventas.",
+                    icono: "piscinas",
+                    tema: "verano",
+                    titulo: "Piscinas y chiringuitos",
+                    descripcion: "Helados de impulso y referencias refrescantes para ocio exterior y verano.",
                     hijos: [
                         {
-                            id: "pdf-dossier-empresa",
+                            id: "piscinas-right-offer",
                             tipo: "pdf",
-                            titulo: "Dossier Corporativo.pdf",
-                            descripcion: "Historia, valores y capacidades productivas de la empresa.",
-                            driveId: "DEMO_DOSSIER"
+                            tipoDoc: "right-offer",
+                            titulo: "Right Offer",
+                            descripcion: "Surtido recomendado para piscinas y chiringuitos.",
+                            url: "" // <-- PEGA AQUÍ EL ENLACE DE GOOGLE DRIVE
                         },
                         {
-                            id: "pdf-guia-marca",
+                            id: "piscinas-promociones",
                             tipo: "pdf",
-                            titulo: "Guía Rápida de Argumentario Comercial.pdf",
-                            descripcion: "Puntos clave y respuestas frecuentes para reuniones con clientes.",
-                            driveId: "DEMO_ARGUMENTARIO"
+                            tipoDoc: "promociones",
+                            titulo: "Promociones",
+                            descripcion: "Ofertas y promociones vigentes para piscinas y chiringuitos.",
+                            url: "" // <-- PEGA AQUÍ EL ENLACE DE GOOGLE DRIVE
+                        }
+                    ]
+                },
+
+                // -------------------------------------------------------------
+                // 4. PROXIMIDAD (2 PDFs directos)
+                // -------------------------------------------------------------
+                {
+                    id: "proximidad",
+                    tipo: "carpeta",
+                    icono: "proximidad",
+                    tema: "indigo",
+                    titulo: "Proximidad",
+                    descripcion: "Surtido esencial de impulso y formato hogar para tiendas de proximidad y retail.",
+                    hijos: [
+                        {
+                            id: "proximidad-right-offer",
+                            tipo: "pdf",
+                            tipoDoc: "right-offer",
+                            titulo: "Right Offer",
+                            descripcion: "Catálogo recomendado para tiendas de Proximidad y Retail.",
+                            url: "" // <-- PEGA AQUÍ EL ENLACE DE GOOGLE DRIVE
+                        },
+                        {
+                            id: "proximidad-promociones",
+                            tipo: "pdf",
+                            tipoDoc: "promociones",
+                            titulo: "Promociones",
+                            descripcion: "Ofertas y promociones vigentes para Proximidad.",
+                            url: "" // <-- PEGA AQUÍ EL ENLACE DE GOOGLE DRIVE
+                        }
+                    ]
+                },
+
+                // -------------------------------------------------------------
+                // 5. CAMPINGS (2 PDFs directos)
+                // -------------------------------------------------------------
+                {
+                    id: "campings",
+                    tipo: "carpeta",
+                    icono: "campings",
+                    tema: "bosque",
+                    titulo: "Campings",
+                    descripcion: "Oferta versátil para supermercados, bares y ocio familiar en campings.",
+                    hijos: [
+                        {
+                            id: "campings-right-offer",
+                            tipo: "pdf",
+                            tipoDoc: "right-offer",
+                            titulo: "Right Offer",
+                            descripcion: "Surtido recomendado para instalaciones y tiendas de Campings.",
+                            url: "" // <-- PEGA AQUÍ EL ENLACE DE GOOGLE DRIVE
+                        },
+                        {
+                            id: "campings-promociones",
+                            tipo: "pdf",
+                            tipoDoc: "promociones",
+                            titulo: "Promociones",
+                            descripcion: "Ofertas y promociones vigentes para Campings.",
+                            url: "" // <-- PEGA AQUÍ EL ENLACE DE GOOGLE DRIVE
                         }
                     ]
                 }
@@ -374,29 +432,94 @@
 
         /**
          * =====================================================================
-         * 2. FUNCIÓN AUXILIAR PARA EXTRAER EL ID DE GOOGLE DRIVE
+         * PALETAS DE COLOR POR TEMÁTICA (PASTEL / ACENTO)
          * =====================================================================
-         * Acepta tanto un ID suelto (ej: "1AbCdEfGhIjKlMnOpQrStUvWxYz")
-         * como una URL completa de Google Drive:
-         *  - https://drive.google.com/file/d/ID_AQUI/view?usp=sharing
-         *  - https://drive.google.com/open?id=ID_AQUI
+         */
+        const TEMAS = {
+            terracota: {
+                iconoBg: "bg-rose-50 text-rose-800 group-hover:bg-rose-700 group-hover:text-white",
+                bordeHover: "hover:border-rose-200",
+                badge: "bg-rose-50/80 text-rose-700"
+            },
+            cian: {
+                iconoBg: "bg-sky-50 text-sky-700 group-hover:bg-sky-600 group-hover:text-white",
+                bordeHover: "hover:border-sky-200",
+                badge: "bg-sky-50/80 text-sky-700"
+            },
+            verano: {
+                iconoBg: "bg-amber-50 text-amber-700 group-hover:bg-teal-600 group-hover:text-white",
+                bordeHover: "hover:border-teal-200",
+                badge: "bg-teal-50/80 text-teal-700"
+            },
+            indigo: {
+                iconoBg: "bg-indigo-50 text-indigo-700 group-hover:bg-indigo-600 group-hover:text-white",
+                bordeHover: "hover:border-indigo-200",
+                badge: "bg-indigo-50/80 text-indigo-700"
+            },
+            bosque: {
+                iconoBg: "bg-emerald-50 text-emerald-700 group-hover:bg-emerald-600 group-hover:text-white",
+                bordeHover: "hover:border-emerald-200",
+                badge: "bg-emerald-50/80 text-emerald-700"
+            }
+        };
+
+        /**
+         * =====================================================================
+         * ICONOS SVG PERSONALIZADOS POR CATEGORÍA Y TIPO DE PDF
+         * =====================================================================
+         */
+        function obtenerIconoSVG(nombre) {
+            const iconos = {
+                // Restaurante: campana de servicio / cloche
+                restaurante: `<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6a1.5 1.5 0 100-3 1.5 1.5 0 000 3zm0 0c-4.418 0-8 3.358-8 7.5V16h16v-2.5C20 9.358 16.418 6 12 6zM3 19h18"/></svg>`,
+                // Restaurante Valor: plato gourmet / estrella culinaria
+                valor: `<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3l1.9 3.85 4.25.62-3.07 3 .72 4.23L12 12.7l-3.8 2 .72-4.23-3.07-3 4.25-.62L12 3z"/><path stroke-linecap="round" stroke-linejoin="round" d="M4 19h16"/></svg>`,
+                // Restaurante Menú: carta de menú diario
+                menu: `<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 4h12a2 2 0 012 2v12a2 2 0 01-2 2H6a2 2 0 01-2-2V6a2 2 0 012-2zm3 5h6m-6 4h6m-6 4h4"/></svg>`,
+                // Buffet: bandeja con múltiples porciones
+                buffet: `<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 15h16M5 15l1 4h12l1-4M7 11a2 2 0 100-4 2 2 0 000 4zm5 0a2 2 0 100-4 2 2 0 000 4zm5 0a2 2 0 100-4 2 2 0 000 4z"/></svg>`,
+                // Heladerías: cucurucho de helado
+                heladerias: `<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.5 11l3.5 10 3.5-10M7 11a5 5 0 0110 0H7z"/><path stroke-linecap="round" stroke-linejoin="round" d="M12 6a2.5 2.5 0 012.5-2.5"/></svg>`,
+                // Corner MQ: puesto compacto con toldo
+                corner: `<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 9l1.5-4h13L20 9M4 9h16v2a2 2 0 01-4 0 2 2 0 01-4 0 2 2 0 01-4 0 2 2 0 01-4 0V9zm2 4v6h12v-6"/></svg>`,
+                // Heladería MQ: cucurucho doble artesano
+                "heladeria-mq": `<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 12l4 9 4-9M7.5 12a3 3 0 011.2-5.75 3.5 3.5 0 016.6 0A3 3 0 0116.5 12h-9z"/></svg>`,
+                // Heladería Farggi: copa de helado gourmet
+                farggi: `<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 10h12a6 6 0 01-12 0zm6 6v4m-3 0h6M8 10a4 4 0 018 0"/></svg>`,
+                // Piscinas y chiringuitos: sombrilla de playa con sol y olas
+                piscinas: `<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4C7.58 4 4 7.13 4 11h16c0-3.87-3.58-7-8-7zm0 0V2m0 9v7"/><path stroke-linecap="round" stroke-linejoin="round" d="M3 19c1.5 1 3 1 4.5 0s3-1 4.5 0 3 1 4.5 0 3-1 4.5 0"/></svg>`,
+                // Proximidad: fachada de tienda de barrio / retail
+                proximidad: `<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 9l2-5h14l2 5M3 9h18v1.5a2.25 2.25 0 01-4.5 0 2.25 2.25 0 01-4.5 0 2.25 2.25 0 01-4.5 0A2.25 2.25 0 013 10.5V9zm2 4v7h14v-7M10 20v-4h4v4"/></svg>`,
+                // Campings: tienda de campaña con pino
+                campings: `<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 19h18M5 19l6-11 6 11M11 19v-4.5M18 19v-6m-2 0l2-4 2 4h-4z"/></svg>`,
+                // PDF Right Offer: documento/catálogo con estrella
+                "right-offer": `<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 3h7l5 5v13a1 1 0 01-1 1H7a2 2 0 01-2-2V5a2 2 0 012-2z"/><path stroke-linecap="round" stroke-linejoin="round" d="M12 10.5l.9 1.8 2 .3-1.45 1.4.35 2-1.8-.95-1.8.95.35-2L9.1 12.6l2-.3.9-1.8z"/></svg>`,
+                // PDF Promociones: etiqueta de descuento/oferta
+                promociones: `<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 7h.01M7 3h5.586a1 1 0 01.707.293l7.414 7.414a2 2 0 010 2.828l-5.172 5.172a2 2 0 01-2.828 0L5.293 11.293A1 1 0 015 10.586V5a2 2 0 012-2z"/></svg>`
+            };
+            return iconos[nombre] || iconos.restaurante;
+        }
+
+        /**
+         * =====================================================================
+         * EXTRACCIÓN AUTOMÁTICA DEL ID DE GOOGLE DRIVE
+         * =====================================================================
+         * Soporta:
+         * - https://drive.google.com/file/d/ID_ARCHIVO/view?usp=sharing
+         * - https://drive.google.com/open?id=ID_ARCHIVO
+         * - ID_ARCHIVO directamente
          */
         function extraerIdDrive(urlOId) {
             if (!urlOId || typeof urlOId !== 'string') return '';
             const texto = urlOId.trim();
+            if (!texto) return '';
 
-            // Si es un ID de demostración, lo devolvemos tal cual
-            if (texto.startsWith('DEMO_')) return texto;
-
-            // Patrón 1: /file/d/{ID}/...
             const matchFile = texto.match(/\/d\/([a-zA-Z0-9_-]{10,})/);
             if (matchFile && matchFile[1]) return matchFile[1];
 
-            // Patrón 2: ?id={ID} o &id={ID}
             const matchParam = texto.match(/[?&]id=([a-zA-Z0-9_-]{10,})/);
             if (matchParam && matchParam[1]) return matchParam[1];
 
-            // Patrón 3: Si el usuario pegó directamente el ID sin espacios ni barras
             if (/^[a-zA-Z0-9_-]{10,}$/.test(texto)) return texto;
 
             return '';
@@ -404,26 +527,11 @@
 
         /**
          * =====================================================================
-         * 3. ESTADO DE NAVEGACIÓN Y RENDERIZADO
+         * ESTADO DE NAVEGACIÓN Y RENDERIZADO
          * =====================================================================
          */
-        // Pila de nodos visitados: siempre empieza en la raíz (ESTRUCTURA_PORTAL)
         let rutaActual = [ESTRUCTURA_PORTAL];
 
-        // Iconos SVG limpios para las categorías y tipos de elementos
-        function obtenerIconoSVG(tipoIcono) {
-            const iconos = {
-                book: `<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>`,
-                tag: `<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"/></svg>`,
-                clipboard: `<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"/></svg>`,
-                briefcase: `<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>`,
-                folder: `<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2V7z"/></svg>`,
-                pdf: `<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"/><path stroke-linecap="round" stroke-linejoin="round" d="M9 13h6m-6 4h4"/></svg>`
-            };
-            return iconos[tipoIcono] || iconos.folder;
-        }
-
-        // Genera la etiqueta descriptiva de contenido (ej: "2 subcarpetas" o "3 documentos PDF")
         function generarEtiquetaConteo(carpeta) {
             const hijos = carpeta.hijos || [];
             const numSubcarpetas = hijos.filter(h => h.tipo === 'carpeta').length;
@@ -434,17 +542,17 @@
                 partes.push(`${numSubcarpetas} ${numSubcarpetas === 1 ? 'subcarpeta' : 'subcarpetas'}`);
             }
             if (numPdfs > 0) {
-                partes.push(`${numPdfs} ${numPdfs === 1 ? 'documento PDF' : 'documentos PDF'}`);
+                partes.push(`${numPdfs} ${numPdfs === 1 ? 'documento' : 'documentos'}`);
             }
-            return partes.length > 0 ? partes.join(' · ') : 'Carpeta vacía';
+            return partes.join(' · ') || 'Sin elementos';
         }
 
-        // Renderiza la pantalla actual según el último elemento de rutaActual
         function renderizarVista() {
             const nodoActual = rutaActual[rutaActual.length - 1];
             const esInicio = rutaActual.length === 1;
+            const hijos = nodoActual.hijos || [];
 
-            // 1. Actualizar botón Volver
+            // 1. Botón Volver
             const btnVolver = document.getElementById('btn-volver');
             if (esInicio) {
                 btnVolver.classList.add('hidden');
@@ -454,7 +562,7 @@
                 btnVolver.classList.add('inline-flex');
             }
 
-            // 2. Actualizar Breadcrumbs (Migas de pan)
+            // 2. Migas de pan (Breadcrumbs)
             const breadcrumbsEl = document.getElementById('breadcrumbs');
             breadcrumbsEl.innerHTML = '';
             rutaActual.forEach((nodo, indice) => {
@@ -465,14 +573,15 @@
                 li.className = 'flex items-center gap-1.5';
 
                 if (indice > 0) {
-                    li.innerHTML += `<svg class="w-3.5 h-3.5 text-slate-300 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>`;
+                    li.innerHTML += `<span class="text-slate-300 select-none">›</span>`;
                 }
 
                 if (esUltimo) {
-                    li.innerHTML += `<span class="font-semibold text-[#1E3A8A]">${etiqueta}</span>`;
+                    li.innerHTML += `<span class="font-semibold text-slate-900">${etiqueta}</span>`;
                 } else {
                     const btn = document.createElement('button');
-                    btn.className = 'hover:text-[#2563EB] hover:underline transition-colors cursor-pointer';
+                    btn.type = 'button';
+                    btn.className = 'hover:text-indigo-700 hover:underline transition-colors cursor-pointer';
                     btn.textContent = etiqueta;
                     btn.onclick = () => irANivel(indice);
                     li.appendChild(btn);
@@ -481,105 +590,150 @@
                 breadcrumbsEl.appendChild(li);
             });
 
-            // 3. Actualizar títulos y contador
+            // 3. Títulos, subtítulo opcional y contador
             document.getElementById('titulo-seccion').textContent = nodoActual.titulo;
             document.getElementById('descripcion-seccion').textContent = nodoActual.descripcion || '';
 
-            const hijos = nodoActual.hijos || [];
+            const badgeSub = document.getElementById('subtitulo-badge');
+            if (nodoActual.subtitulo) {
+                badgeSub.textContent = nodoActual.subtitulo;
+                badgeSub.classList.remove('hidden');
+            } else {
+                badgeSub.classList.add('hidden');
+            }
+
             document.getElementById('contador-vista').textContent =
                 `${hijos.length} ${hijos.length === 1 ? 'elemento' : 'elementos'}`;
 
-            // 4. Renderizar tarjetas en la cuadrícula
+            // 4. Cuadrícula adaptada al tipo de contenido
             const contenedor = document.getElementById('contenedor-elementos');
             contenedor.innerHTML = '';
 
-            // Ajuste de columnas: 2 columnas en Inicio para 4 tarjetas equilibradas; 3 en escritorio dentro de subcarpetas
-            contenedor.className = esInicio
-                ? 'grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6'
-                : 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5';
+            const soloPdfs = hijos.length > 0 && hijos.every(h => h.tipo === 'pdf');
+            contenedor.className = soloPdfs
+                ? 'grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6'
+                : 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6';
 
-            hijos.forEach((item, index) => {
+            hijos.forEach(item => {
                 if (item.tipo === 'carpeta') {
-                    contenedor.appendChild(crearTarjetaCarpeta(item, esInicio));
+                    contenedor.appendChild(crearTarjetaCarpeta(item));
                 } else if (item.tipo === 'pdf') {
-                    contenedor.appendChild(crearTarjetaPDF(item));
+                    contenedor.appendChild(crearTarjetaPDF(item, nodoActual.titulo));
                 }
             });
         }
 
-        // Crea el elemento DOM para una tarjeta de Categoría o Subcarpeta
-        function crearTarjetaCarpeta(carpeta, esInicio) {
+        function crearTarjetaCarpeta(carpeta) {
+            const tema = TEMAS[carpeta.tema] || TEMAS.indigo;
             const card = document.createElement('button');
             card.type = 'button';
             card.onclick = () => entrarEnCarpeta(carpeta);
-            card.className = `group text-left bg-white rounded-2xl border border-slate-200/90 p-5 sm:p-6 shadow-xs hover:shadow-md hover:border-blue-300/80 transition-all duration-200 flex flex-col justify-between gap-4 focus:outline-none focus:ring-2 focus:ring-[#2563EB] cursor-pointer`;
+            card.className = `group text-left bg-white rounded-2xl border border-slate-200/80 ${tema.bordeHover} p-5 sm:p-6 shadow-xs hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between gap-5 focus:outline-none focus:ring-2 focus:ring-indigo-500 cursor-pointer`;
 
-            const icono = obtenerIconoSVG(esInicio ? carpeta.icono : 'folder');
-            const etiquetaConteo = generarEtiquetaConteo(carpeta);
+            const subtituloHTML = carpeta.subtitulo
+                ? `<span class="inline-block mt-1 px-2.5 py-0.5 rounded-md text-xs font-medium ${tema.badge}">${carpeta.subtitulo}</span>`
+                : '';
 
             card.innerHTML = `
-                <div class="flex items-start justify-between gap-4 w-full">
-                    <div class="w-12 h-12 rounded-xl bg-blue-50 text-[#1E3A8A] group-hover:bg-[#1E3A8A] group-hover:text-white flex items-center justify-center transition-colors shrink-0">
-                        ${icono}
+                <div class="flex items-start justify-between gap-3 w-full">
+                    <div class="w-12 h-12 rounded-2xl ${tema.iconoBg} flex items-center justify-center transition-colors shrink-0">
+                        ${obtenerIconoSVG(carpeta.icono)}
                     </div>
-                    <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-slate-100 text-slate-600 group-hover:bg-blue-50 group-hover:text-[#2563EB] transition-colors">
-                        ${etiquetaConteo}
+                    <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-slate-100 text-slate-600">
+                        ${generarEtiquetaConteo(carpeta)}
                     </span>
                 </div>
                 <div class="w-full">
-                    <h3 class="text-lg font-bold text-slate-900 group-hover:text-[#1E3A8A] transition-colors flex items-center justify-between gap-2">
-                        <span>${carpeta.titulo}</span>
-                        <svg class="w-4 h-4 text-slate-300 group-hover:text-[#2563EB] group-hover:translate-x-0.5 transition-all shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <div class="flex items-center justify-between gap-2">
+                        <h3 class="text-lg font-bold text-slate-900 group-hover:text-indigo-700 transition-colors">
+                            ${carpeta.titulo}
+                        </h3>
+                        <svg class="w-4 h-4 text-slate-300 group-hover:text-indigo-600 group-hover:translate-x-0.5 transition-all shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
                         </svg>
-                    </h3>
-                    <p class="mt-1.5 text-sm text-slate-500 leading-relaxed">
-                        ${carpeta.descripcion || 'Explorar contenido de esta carpeta.'}
+                    </div>
+                    ${subtituloHTML}
+                    <p class="mt-2 text-sm text-slate-500 leading-relaxed">
+                        ${carpeta.descripcion || ''}
                     </p>
                 </div>
             `;
             return card;
         }
 
-        // Crea el elemento DOM para una tarjeta de Documento PDF
-        function crearTarjetaPDF(doc) {
-            const card = document.createElement('div');
-            card.className = `group bg-white rounded-2xl border border-slate-200/90 p-5 shadow-xs hover:shadow-md hover:border-red-200 transition-all duration-200 flex flex-col justify-between gap-4`;
+        function crearTarjetaPDF(doc, nombreSeccion) {
+            const esRightOffer = doc.tipoDoc === 'right-offer';
+            const idDrive = extraerIdDrive(doc.url);
+            const estaDisponible = Boolean(idDrive);
+
+            // Estilos diferenciados para Right Offer (azul marino/índigo) vs Promociones (naranja/coral)
+            const estilo = esRightOffer
+                ? {
+                    iconoBg: "bg-indigo-50 text-indigo-800 border-indigo-100",
+                    bordeHover: "hover:border-indigo-300",
+                    boton: estaDisponible
+                        ? "bg-indigo-900 hover:bg-indigo-700 text-white"
+                        : "bg-slate-100 hover:bg-slate-200 text-slate-600",
+                    etiquetaTipo: "text-indigo-800 bg-indigo-50"
+                }
+                : {
+                    iconoBg: "bg-orange-50 text-orange-600 border-orange-100",
+                    bordeHover: "hover:border-orange-300",
+                    boton: estaDisponible
+                        ? "bg-orange-600 hover:bg-orange-500 text-white"
+                        : "bg-slate-100 hover:bg-slate-200 text-slate-600",
+                    etiquetaTipo: "text-orange-700 bg-orange-50"
+                };
+
+            const card = document.createElement('button');
+            card.type = 'button';
+            card.onclick = () => abrirVisorPDF(doc, nombreSeccion);
+            card.className = `group text-left bg-white rounded-2xl border border-slate-200/80 ${estilo.bordeHover} p-6 shadow-xs hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between gap-5 focus:outline-none focus:ring-2 focus:ring-indigo-500 cursor-pointer`;
+
+            const estadoBadge = estaDisponible
+                ? `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700">
+                       <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                       Disponible · Abrir PDF
+                   </span>`
+                : `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-slate-100 text-slate-500">
+                       <span class="w-1.5 h-1.5 rounded-full bg-slate-400"></span>
+                       Pendiente
+                   </span>`;
 
             card.innerHTML = `
-                <div class="flex items-start gap-3.5">
-                    <div class="w-11 h-11 rounded-xl bg-red-50 text-red-600 flex items-center justify-center shrink-0 border border-red-100">
-                        ${obtenerIconoSVG('pdf')}
+                <div class="flex items-start justify-between gap-4 w-full">
+                    <div class="w-12 h-12 rounded-2xl border ${estilo.iconoBg} flex items-center justify-center shrink-0">
+                        ${obtenerIconoSVG(doc.tipoDoc)}
                     </div>
-                    <div class="min-w-0">
-                        <span class="inline-block text-[10px] font-bold uppercase tracking-wider text-red-600 bg-red-50 px-2 py-0.5 rounded-md mb-1">
-                            PDF
-                        </span>
-                        <h3 class="text-base font-bold text-slate-900 leading-snug break-words">
-                            ${doc.titulo}
-                        </h3>
-                        <p class="mt-1 text-xs sm:text-sm text-slate-500 leading-relaxed">
-                            ${doc.descripcion || 'Documento PDF disponible para consulta.'}
-                        </p>
-                    </div>
+                    ${estadoBadge}
                 </div>
-                <div class="pt-2 border-t border-slate-100 flex items-center justify-end">
-                    <button type="button"
-                            class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl bg-[#1E3A8A] hover:bg-[#2563EB] text-white text-sm font-medium transition-colors cursor-pointer">
+
+                <div class="w-full">
+                    <span class="inline-block text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md mb-1.5 ${estilo.etiquetaTipo}">
+                        PDF · ${esRightOffer ? 'Catálogo' : 'Ofertas'}
+                    </span>
+                    <h3 class="text-xl font-bold text-slate-900">
+                        ${doc.titulo}
+                    </h3>
+                    <p class="mt-1.5 text-sm text-slate-500 leading-relaxed">
+                        ${doc.descripcion || ''}
+                    </p>
+                </div>
+
+                <div class="pt-3 border-t border-slate-100 w-full flex items-center justify-between">
+                    <span class="text-xs font-medium text-slate-400">${nombreSeccion}</span>
+                    <span class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-sm font-medium transition-colors ${estilo.boton}">
+                        <span>${estaDisponible ? 'Abrir PDF' : 'Ver estado'}</span>
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
                         </svg>
-                        <span>Abrir PDF</span>
-                    </button>
+                    </span>
                 </div>
             `;
-
-            card.querySelector('button').onclick = () => abrirVisorPDF(doc.titulo, doc.driveId);
             return card;
         }
 
-        // Funciones de navegación entre niveles
+        // Navegación entre niveles
         function entrarEnCarpeta(carpeta) {
             rutaActual.push(carpeta);
             renderizarVista();
@@ -605,94 +759,59 @@
 
         /**
          * =====================================================================
-         * 4. VISOR INTEGRADO DE PDF (GOOGLE DRIVE + SIMULACIÓN DEMO)
+         * VISOR INTEGRADO DE PDF (GOOGLE DRIVE + ESTADO PENDIENTE)
          * =====================================================================
          */
-        function abrirVisorPDF(titulo, urlOId) {
+        function abrirVisorPDF(doc, nombreSeccion) {
             const visor = document.getElementById('visor-pdf');
             const tituloEl = document.getElementById('visor-titulo');
+            const seccionEl = document.getElementById('visor-seccion');
             const enlaceExterno = document.getElementById('visor-enlace-externo');
             const contenido = document.getElementById('visor-contenido');
 
-            const idLimpio = extraerIdDrive(urlOId);
-            tituloEl.textContent = titulo;
+            const idDrive = extraerIdDrive(doc.url);
 
-            if (idLimpio.startsWith('DEMO_') || !idLimpio) {
-                // Modo demostración: hoja visual simulada de documento PDF
-                enlaceExterno.classList.add('hidden');
-                contenido.innerHTML = `
-                    <div class="w-full h-full overflow-y-auto p-4 sm:p-8 flex justify-center">
-                        <div class="bg-white w-full max-w-3xl rounded-xl shadow-lg border border-slate-200 p-6 sm:p-12 my-auto">
-                            <!-- Aviso sutil de vista previa -->
-                            <div class="mb-8 px-4 py-3 rounded-xl bg-blue-50 border border-blue-200/80 flex items-start gap-3 text-xs sm:text-sm text-[#1E3A8A]">
-                                <svg class="w-5 h-5 text-[#2563EB] shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
-                                </svg>
-                                <span>
-                                    <strong>Vista previa de ejemplo</strong> · Al sustituir el ID por el de tu archivo en Google Drive, aquí se mostrará tu PDF real.
-                                </span>
-                            </div>
+            seccionEl.textContent = nombreSeccion;
+            tituloEl.textContent = doc.titulo;
 
-                            <!-- Simulación de encabezado de documento -->
-                            <div class="border-b border-slate-200 pb-6 mb-6 flex items-center justify-between gap-4">
-                                <div>
-                                    <p class="text-xs font-semibold uppercase tracking-widest text-[#2563EB] mb-1">Documento de Muestra</p>
-                                    <h4 class="text-xl sm:text-2xl font-bold text-slate-900">${titulo}</h4>
-                                </div>
-                                <div class="w-12 h-12 rounded-xl bg-slate-100 flex items-center justify-center text-slate-400 font-bold text-xs shrink-0">
-                                    PDF
-                                </div>
-                            </div>
-
-                            <!-- Bloques visuales simulando contenido de un PDF -->
-                            <div class="space-y-5">
-                                <div class="h-4 bg-slate-200/80 rounded-full w-3/4"></div>
-                                <div class="space-y-2.5">
-                                    <div class="h-3 bg-slate-100 rounded-full w-full"></div>
-                                    <div class="h-3 bg-slate-100 rounded-full w-11/12"></div>
-                                    <div class="h-3 bg-slate-100 rounded-full w-4/5"></div>
-                                </div>
-
-                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 py-4">
-                                    <div class="h-32 rounded-xl bg-slate-50 border border-slate-200/70 p-4 flex flex-col justify-between">
-                                        <div class="w-8 h-8 rounded-lg bg-blue-100/80"></div>
-                                        <div class="space-y-2">
-                                            <div class="h-3 bg-slate-200 rounded-full w-2/3"></div>
-                                            <div class="h-2.5 bg-slate-100 rounded-full w-full"></div>
-                                        </div>
-                                    </div>
-                                    <div class="h-32 rounded-xl bg-slate-50 border border-slate-200/70 p-4 flex flex-col justify-between">
-                                        <div class="w-8 h-8 rounded-lg bg-indigo-100/80"></div>
-                                        <div class="space-y-2">
-                                            <div class="h-3 bg-slate-200 rounded-full w-1/2"></div>
-                                            <div class="h-2.5 bg-slate-100 rounded-full w-5/6"></div>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <div class="space-y-2.5">
-                                    <div class="h-3 bg-slate-100 rounded-full w-full"></div>
-                                    <div class="h-3 bg-slate-100 rounded-full w-10/12"></div>
-                                    <div class="h-3 bg-slate-100 rounded-full w-2/3"></div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                `;
-            } else {
-                // Modo real: incrusta el PDF desde Google Drive usando /preview
-                const urlPreview = `https://drive.google.com/file/d/${idLimpio}/preview`;
-                const urlVer = `https://drive.google.com/file/d/${idLimpio}/view`;
+            if (idDrive) {
+                const urlPreview = `https://drive.google.com/file/d/${idDrive}/preview`;
+                const urlVer = `https://drive.google.com/file/d/${idDrive}/view`;
 
                 enlaceExterno.href = urlVer;
                 enlaceExterno.classList.remove('hidden');
+                enlaceExterno.classList.add('inline-flex');
 
                 contenido.innerHTML = `
                     <iframe src="${urlPreview}"
                             class="w-full h-full border-0 bg-slate-100"
                             allow="autoplay"
-                            title="${titulo}">
+                            title="${doc.titulo} - ${nombreSeccion}">
                     </iframe>
+                `;
+            } else {
+                enlaceExterno.classList.add('hidden');
+                enlaceExterno.classList.remove('inline-flex');
+
+                contenido.innerHTML = `
+                    <div class="max-w-md w-full mx-4 bg-white rounded-2xl border border-slate-200/90 shadow-sm p-8 text-center">
+                        <div class="w-14 h-14 mx-auto rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center mb-4">
+                            ${obtenerIconoSVG(doc.tipoDoc)}
+                        </div>
+                        <span class="inline-block px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-500 mb-3">
+                            ${nombreSeccion} · ${doc.titulo}
+                        </span>
+                        <h4 class="text-lg font-bold text-slate-900">
+                            Documento pendiente de añadir
+                        </h4>
+                        <p class="mt-2 text-sm text-slate-500 leading-relaxed">
+                            Todavía no se ha vinculado ningún archivo PDF para esta sección. Cuando lo tengas listo, pega el enlace compartido de Google Drive dentro de <code class="px-1.5 py-0.5 rounded bg-slate-100 text-slate-700 font-mono text-xs">ESTRUCTURA_PORTAL</code> en tu <code class="px-1.5 py-0.5 rounded bg-slate-100 text-slate-700 font-mono text-xs">index.html</code>.
+                        </p>
+                        <button type="button" onclick="cerrarVisor()"
+                                class="mt-6 inline-flex items-center justify-center px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-indigo-700 text-white text-sm font-medium transition-colors cursor-pointer">
+                            ← Volver a ${nombreSeccion}
+                        </button>
+                    </div>
                 `;
             }
 
@@ -709,53 +828,12 @@
             document.body.style.overflow = '';
         }
 
-        /**
-         * =====================================================================
-         * 5. MODAL PARA PROBAR ENLACES REALES DE GOOGLE DRIVE
-         * =====================================================================
-         */
-        function abrirModalPrueba() {
-            const modal = document.getElementById('modal-prueba');
-            const input = document.getElementById('input-url-drive');
-            const errorEl = document.getElementById('error-modal-prueba');
-
-            errorEl.classList.add('hidden');
-            input.value = '';
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-            setTimeout(() => input.focus(), 50);
-        }
-
-        function cerrarModalPrueba() {
-            const modal = document.getElementById('modal-prueba');
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
-        }
-
-        function probarEnlaceDrive() {
-            const input = document.getElementById('input-url-drive');
-            const errorEl = document.getElementById('error-modal-prueba');
-            const idExtraido = extraerIdDrive(input.value);
-
-            if (!idExtraido || idExtraido.startsWith('DEMO_')) {
-                errorEl.textContent = 'No se ha reconocido un enlace o ID válido de Google Drive. Revisa que esté completo.';
-                errorEl.classList.remove('hidden');
-                return;
-            }
-
-            cerrarModalPrueba();
-            abrirVisorPDF('Prueba de documento en Google Drive', idExtraido);
-        }
-
-        // Cerrar visor o modal con la tecla Escape
+        // Cerrar el visor con la tecla Escape
         document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape') {
-                cerrarVisor();
-                cerrarModalPrueba();
-            }
+            if (e.key === 'Escape') cerrarVisor();
         });
 
-        // Inicializar la aplicación al cargar la página
+        // Iniciar la vista al cargar el documento
         window.addEventListener('DOMContentLoaded', renderizarVista);
     </script>
 </body>
